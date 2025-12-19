@@ -1,0 +1,347 @@
+/* ---------- ROOT VARIABLES ---------- */
+:root {
+  --accent: #2c8ef4;
+  --dark: #1a1a1a;
+  --light: #ffffff;
+  --text: #444;
+  --bg: #f7f7f7;
+  --radius: 12px;
+}
+
+/* ---------- GLOBAL RESET ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 92%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ---------- HEADER ---------- */
+header {
+  background: var(--light);
+  padding: 15px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 500;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 22px;
+}
+
+nav a {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* Mobile menu button */
+.menu-toggle {
+  display: none;
+  padding: 8px 14px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Mobile responsive navigation */
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+    background: var(--light);
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 40px;
+  padding: 60px 0;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.badge {
+  background: var(--accent);
+  color: white;
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.lead {
+  margin: 14px 0;
+  color: #333;
+}
+
+.btn {
+  padding: 12px 20px;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-right: 10px;
+  display: inline-block;
+}
+
+.btn.secondary {
+  background: #ddd;
+  color: #111;
+}
+
+/* ---------- SECTIONS ---------- */
+section {
+  padding: 60px 0;
+}
+
+section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+
+/* ---------- SERVICES ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 22px;
+}
+
+.service {
+  background: white;
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.service:hover {
+  transform: translateY(-4px);
+}
+
+.service-icon {
+  font-size: 40px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+/* ---------- WHY ---------- */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+/* ---------- TESTIMONIALS ---------- */
+.testimonial {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+  position: relative;
+}
+
+.quote-icon {
+  font-size: 26px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+/* ---------- GALLERY ---------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 15px;
+}
+
+#gallery img {
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+/* ---------- WHATSAPP ---------- */
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #25d366;
+  color: white;
+  font-size: 30px;
+  padding: 14px 16px;
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  z-index: 200;
+  transition: 0.3s;
+}
+
+/* ---------- ANIMATIONS ---------- */
+.card-anim,
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.6s ease;
+}
+
+.visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+
+/* ---------- CONTACT FORM ---------- */
+#contact {
+  background: transparent;
+  padding-bottom: 60px;
+}
+
+#contact h2 {
+  margin-bottom: 12px;
+}
+
+/* Form container */
+#contactForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  max-width: 760px;
+  margin-top: 18px;
+  align-items: start;
+}
+
+/* Full width elements across the grid */
+#contactForm input,
+#contactForm textarea,
+#contactForm button {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+/* Inputs and textarea */
+#contactForm input[type="text"],
+#contactForm input[type="tel"],
+#contactForm input[type="email"],
+#contactForm textarea {
+  padding: 12px 14px;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 10px;
+  background: white;
+  color: var(--dark);
+  transition: border-color .18s, box-shadow .18s;
+  resize: vertical;
+  min-height: 44px;
+}
+
+/* Textarea spans both columns */
+#contactForm textarea {
+  min-height: 120px;
+  grid-column: 1 / -1;
+}
+
+/* Submit button */
+#contactForm .btn {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition: transform .12s ease, box-shadow .12s ease;
+  display: inline-block;
+}
+
+/* If you use .btn.secondary elsewhere, keep contrast for submit */
+#contactForm .btn[type="submit"] {
+  background: var(--accent);
+  color: white;
+}
+
+/* hover/active */
+#contactForm .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* Small helper / message text */
+#contactForm .small,
+#formMsg.small {
+  font-size: 0.88rem;
+  color: #2b7a2b; /* success color */
+  margin-top: 8px;
+  grid-column: 1 / -1;
+}
+
+/* Error style (if you want JS to add it) */
+#formMsg.error {
+  color: #b00020;
+}
+
+/* On small screens: single column */
+@media (max-width: 768px) {
+  #contactForm {
+    grid-template-columns: 1fr;
+  }
+
+  #contactForm textarea {
+    min-height: 140px;
+  }
+
+  /* make sure submit is visible and not too big on mobile */
+  #contactForm .btn {
+    padding: 12px;
+  }
+}
